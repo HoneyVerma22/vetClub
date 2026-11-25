@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>petClub Google Authentication Test</title>
+
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+    <h1>petClub Authentication Test</h1>
+
+    <div id="g_id_onload"
+         data-client_id="155268575145-to832e0iuu8prav625t6ghv3k93675ru.apps.googleusercontent.com"
+         data-callback="handleGoogleCredential">
+    </div>
+
+    <div class="g_id_signin"
+         data-type="standard"
+         data-size="large"
+         data-theme="outline"
+         data-text="signin_with"
+         data-shape="rectangular">
+    </div>
+
+    <pre id="result"></pre>
+
+    <script>
+        async function handleGoogleCredential(response) {
+            const result = document.getElementById("result");
+
+            result.textContent = "Authenticating with petClub...";
+
+            try {
+                const apiResponse = await fetch(
+                    "http://localhost:8095/api/v1/auth/google",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            credential: response.credential
+                        })
+                    }
+                );
+
+                const data = await apiResponse.json();
+
+                if (!apiResponse.ok) {
+                    throw new Error(data.message || "Authentication failed");
+                }
+
+                result.textContent = JSON.stringify({
+                    tokenType: data.tokenType,
+                    expiresIn: data.expiresIn,
+                    authenticated: true
+                }, null, 2);
+
+                // Keep the access token out of the page output.
+                window.petClubAccessToken = data.accessToken;
+
+            } catch (error) {
+                result.textContent = error.message;
+            }
+        }
+    </script>
+</body>
+</html>
+
+

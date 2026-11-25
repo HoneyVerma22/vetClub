@@ -1,0 +1,43 @@
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Java and Maven
+target/
+*.class
+*.jar
+*.war
+
+# Node and Next.js
+node_modules/
+.next/
+out/
+dist/
+npm-debug.log*
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# IDE
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Local authentication keys and secrets
+.secrets/
+*.p12
+*.jks

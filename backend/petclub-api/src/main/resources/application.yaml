@@ -1,0 +1,52 @@
+
+spring:
+  application:
+    name: petclub-api
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/petclub
+    username: ${DB_USERNAME:petclub_user}
+    password: ${DB_PASSWORD}
+
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+      jdbc:
+        time_zone: UTC
+
+  flyway:
+    enabled: true
+
+app:
+  security:
+    google:
+      client-id: ${GOOGLE_CLIENT_ID}
+    
+    jwt:
+      keystore-location: file:../../.secrets/petclub-jwt.p12
+      keystore-password: ${JWT_KEYSTORE_PASSWORD}
+      key-alias: petclub-jwt
+      issuer: https://petclub.local
+      access-token-ttl: 15m
+
+server:
+  port: 8095
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+logging:
+  level:
+    root: INFO
+    com.petclub: DEBUG
